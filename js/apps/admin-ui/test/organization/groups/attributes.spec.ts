@@ -42,7 +42,7 @@ test.describe.serial("Org Group Attributes", () => {
     await goToAttributesTab(page);
   });
 
-  test("Add/remove attribute", async ({ page }) => {
+  test("Add/remove attribute", { tag: "@journey-gerer-une-organisation" }, async ({ page }) => {
     await fillAttributeData(page, "key", "value");
     await clickAttributeSaveButton(page);
     await assertNotificationMessage(page, "Group updated");

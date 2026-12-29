@@ -189,7 +189,7 @@ test.describe("Authentication flow details", () => {
     await expect(page.getByTestId("clear")).toBeHidden();
   });
 
-  test("sets as default in action menu", async ({ page }) => {
+  test("sets as default in action menu", { tag: "@journey-regler-la-connexion" }, async ({ page }) => {
     await using testBed = await createTestBed();
 
     await adminClient.copyFlow("browser", flowName, testBed.realm);
@@ -251,7 +251,7 @@ test.describe("Authentication flow details", () => {
 });
 
 test.describe("Required actions", () => {
-  test("enables delete account", async ({ page }) => {
+  test("enables delete account", { tag: "@journey-regler-la-connexion" }, async ({ page }) => {
     await using testBed = await createTestBed();
 
     await login(page, {
@@ -267,7 +267,7 @@ test.describe("Required actions", () => {
     await assertSwitchPolicyChecked(page, action);
   });
 
-  test("registers an unregistered action", async ({ page }) => {
+  test("registers an unregistered action", { tag: "@journey-regler-la-connexion" }, async ({ page }) => {
     await using testBed = await createTestBed();
 
     await login(page, {
@@ -291,7 +291,7 @@ test.describe("Required actions", () => {
     await assertDefaultSwitchPolicyEnabled(page, action);
   });
 
-  test("sets action as default", async ({ page }) => {
+  test("sets action as default", { tag: "@journey-regler-la-connexion" }, async ({ page }) => {
     await using testBed = await createTestBed();
 
     await login(page, {

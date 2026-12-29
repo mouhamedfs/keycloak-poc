@@ -59,7 +59,7 @@ test.describe.serial("Permissions section tests", () => {
     await goToPermissions(page);
   });
 
-  test("should create permission", async ({ page }) => {
+  test("should create permission", { tag: "@journey-verifier-un-droit" }, async ({ page }) => {
     await clickCreatePermission(page);
     await selectResource(page, "Users");
     await fillPermissionForm(page, {
@@ -134,7 +134,7 @@ test.describe.serial("Permissions section tests", () => {
     await deletePermission(page, "test-group-permission");
   });
 
-  test("should edit organization permission", async ({ page }) => {
+  test("should edit organization permission", { tag: "@journey-verifier-un-droit" }, async ({ page }) => {
     await clickCreatePermission(page);
     await selectResource(page, "Organizations");
     await fillPermissionForm(page, {
@@ -200,7 +200,7 @@ test.describe.serial("Permissions section tests", () => {
       });
     });
 
-    test("should evaluate permissions success", async ({ page }) => {
+    test("should evaluate permissions success", { tag: "@journey-verifier-un-droit" }, async ({ page }) => {
       await goToEvaluation(page);
       await selectItem(page, page.getByTestId("user"), "other-user");
       await selectItem(page, "#resourceType", "Clients");
@@ -213,7 +213,7 @@ test.describe.serial("Permissions section tests", () => {
       ).toBeVisible();
     });
 
-    test("should evaluate permissions denied", async ({ page }) => {
+    test("should evaluate permissions denied", { tag: "@journey-verifier-un-droit" }, async ({ page }) => {
       await goToEvaluation(page);
       await selectItem(page, page.getByTestId("user"), "user1");
       await selectItem(page, "#resourceType", "Clients");

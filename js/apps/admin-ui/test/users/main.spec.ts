@@ -48,7 +48,7 @@ test.describe("User creation", () => {
     await expect(page).not.toHaveURL(/.*users\/add-user/);
   });
 
-  test("creates a new user", async ({ page }) => {
+  test("creates a new user", { tag: "@journey-creer-un-utilisateur" }, async ({ page }) => {
     await using testBed = await createTestBed();
 
     await login(page, { to: toAddUser({ realm: testBed.realm }) });
@@ -74,7 +74,7 @@ test.describe("User creation", () => {
     await expect(page.locator("#temporary-admin-label")).toBeVisible();
   });
 
-  test("creates a user that joins a group", async ({ page }) => {
+  test("creates a user that joins a group", { tag: "@journey-creer-un-utilisateur" }, async ({ page }) => {
     await using testBed = await createTestBed({
       groups: [{ name: "test-group" }],
     });
@@ -87,7 +87,7 @@ test.describe("User creation", () => {
     await assertNotificationMessage(page, "The user has been created");
   });
 
-  test("creates a user with a password credential", async ({ page }) => {
+  test("creates a user with a password credential", { tag: "@journey-creer-un-utilisateur" }, async ({ page }) => {
     await using testBed = await createTestBed();
 
     await login(page, { to: toAddUser({ realm: testBed.realm }) });
@@ -338,7 +338,7 @@ test.describe("Existing users", () => {
     await assertAttributeLength(page, 2, attributesName);
   });
 
-  test("adds a user to a group", async ({ page }) => {
+  test("adds a user to a group", { tag: "@journey-creer-un-utilisateur" }, async ({ page }) => {
     await using testBed = await createTestBed({
       ...overrides,
       groups: [{ name: "test-group" }],

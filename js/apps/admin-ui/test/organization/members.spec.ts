@@ -38,7 +38,7 @@ test.describe.serial("Members", () => {
     await goToMembersTab(page);
   });
 
-  test("should add member", async ({ page }) => {
+  test("should add member", { tag: "@journey-gerer-une-organisation" }, async ({ page }) => {
     await clickAddRealmUser(page);
     await clickSelectRow(page, "Users", "realm-user");
     await clickAdd(page);

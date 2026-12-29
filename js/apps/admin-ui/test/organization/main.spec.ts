@@ -35,7 +35,7 @@ test.describe.serial("Organization CRUD", () => {
     await goToOrganizations(page);
   });
 
-  test("should create new organization", async ({ page }) => {
+  test("should create new organization", { tag: "@journey-gerer-une-organisation" }, async ({ page }) => {
     await goToCreate(page);
     await assertSaveButtonIsDisabled(page);
     await fillCreatePage(page, { name: "orgName" });
@@ -75,7 +75,7 @@ test.describe.serial("Organization CRUD", () => {
       await adminClient.deleteOrganization(orgName, realmName);
     });
 
-    test("should modify existing organization", async ({ page }) => {
+    test("should modify existing organization", { tag: "@journey-gerer-une-organisation" }, async ({ page }) => {
       await clickTableRowItem(page, orgName);
 
       // This waits for the field to be filled before we clear and fill it with a new value

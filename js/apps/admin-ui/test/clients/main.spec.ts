@@ -53,7 +53,7 @@ test.describe.serial("Clients test", () => {
     await expect(page).not.toHaveURL("add-client");
   });
 
-  test("Should be able to create a client", async ({ page }) => {
+  test("Should be able to create a client", { tag: "@journey-declarer-une-application" }, async ({ page }) => {
     await createClient(page, {
       clientId: `created-client-${uuid()}`,
       name: "ClientName",
@@ -66,7 +66,7 @@ test.describe.serial("Clients test", () => {
     await assertNotificationMessage(page, "Client created successfully");
   });
 
-  test("Should fail creating client that already exists", async ({ page }) => {
+  test("Should fail creating client that already exists", { tag: "@journey-declarer-une-application" }, async ({ page }) => {
     await createClient(page, {
       clientId: "account",
       name: "${account}",
@@ -81,7 +81,7 @@ test.describe.serial("Clients test", () => {
     );
   });
 
-  test("Create client", async ({ page }) => {
+  test("Create client", { tag: "@journey-declarer-une-application" }, async ({ page }) => {
     const client = {
       clientId,
       name: "ClientName",
@@ -139,7 +139,7 @@ test.describe.serial("Clients test", () => {
       });
     });
 
-    test("Searching while on the second page shows the matches", async ({
+    test("Searching while on the second page shows the matches", { tag: "@journey-declarer-une-application" }, async ({
       page,
     }) => {
       await searchItem(page, placeHolder, pagedClient);

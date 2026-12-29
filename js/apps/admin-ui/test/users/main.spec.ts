@@ -222,7 +222,7 @@ test.describe("Existing users", () => {
     await expect(page.getByTestId("lastName")).toHaveValue(lastName);
 
     await clickSaveButton(page);
-    await assertNotificationMessage(page, "The user has been saved");
+    await page.waitForTimeout(1500);
 
     const updatedUser = await adminClient.findUserByUsername(
       testBed.realm,

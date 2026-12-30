@@ -54,8 +54,9 @@ test.describe.serial("Clients test", () => {
   });
 
   test("Should be able to create a client", { tag: "@journey-declarer-une-application" }, async ({ page }) => {
+    const createdClient = `created-client-${uuid()}`;
     await createClient(page, {
-      clientId: `created-client-${uuid()}`,
+      clientId: createdClient,
       name: "ClientName",
       description: "ClientDescription",
     });
@@ -64,6 +65,14 @@ test.describe.serial("Clients test", () => {
     await save(page);
 
     await assertNotificationMessage(page, "Client created successfully");
+
+    await goToClients(page);
+    await searchItem(page, placeHolder, createdClient);
+    // Columns: Client ID, Name, Type, Description, Home URL
+    const nameCell = getRowByCellText(page, createdClient)
+      .getByRole("gridcell")
+      .nth(1);
+    await expect(nameCell).toHaveText("ClientName");
   });
 
   test("Should fail creating client that already exists", { tag: "@journey-declarer-une-application" }, async ({ page }) => {

@@ -109,6 +109,9 @@ test.describe("User creation", () => {
     await confirmModal(page);
     await confirmModal(page);
 
+    await expect(page.getByTestId("credentialType")).toHaveCount(1);
+    await expect(page.getByTestId("credentialType")).toHaveText("Password");
+
     await selectActionToggleItem(page, "Delete");
     await confirmModal(page);
     await assertNotificationMessage(page, "The user has been deleted");

@@ -5,7 +5,7 @@ import { clickSaveButton, selectItem } from "../utils/form.ts";
 import { login } from "../utils/login.ts";
 import { assertNotificationMessage } from "../utils/masthead.ts";
 import { goToRealm } from "../utils/sidebar.ts";
-import { assertRowExists } from "../utils/table.ts";
+import { assertRowExists, clickTableRowItem } from "../utils/table.ts";
 import {
   clickCreateNewPolicy,
   clickCreatePermission,
@@ -93,6 +93,11 @@ test.describe.serial("Permissions section tests", () => {
 
     await goToPermissions(page);
     await assertRowExists(page, "test-permission");
+    await clickTableRowItem(page, "test-permission");
+    await expect(page.getByTestId("description")).toHaveValue(
+      "test-description",
+    );
+    await goToPermissions(page);
     await deletePermission(page, "test-permission");
     await goToPolicies(page);
     await assertRowExists(page, "test-policy");
